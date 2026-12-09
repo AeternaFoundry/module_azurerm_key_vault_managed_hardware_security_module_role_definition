@@ -15,5 +15,15 @@ resource "azurerm_key_vault_managed_hardware_security_module_role_definition" "k
       not_data_actions = permission.value.not_data_actions
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
