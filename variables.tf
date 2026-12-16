@@ -48,6 +48,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.key_vault_managed_hardware_security_module_role_definitions : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.managed_hsm_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.key_vault_managed_hardware_security_module_role_definitions : (
         v.role_name == null || (length(v.role_name) > 0)
       )
     ])
@@ -77,6 +85,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
